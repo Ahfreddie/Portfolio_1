@@ -1,0 +1,227 @@
+*, 
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* colors */
+    --Bc-1: #3f8efc;
+    --Bc-1d:#3360a7;
+    --Bc-2: #fcae40;
+    --Bc-3: #fc4040;
+    --Bc-3d: #bd366b;
+    --Bc-4: #8efc40;
+    --Bc-4d: #62a731;
+    --color-1: #e7edff;
+    --color-2: #2d2d2d;
+
+     /* spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+
+  /* font sizes */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+
+    scroll-behavior: smooth;
+    scroll-padding-top: 45px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--color-2);
+}
+
+
+/* Navbar */
+#navbar {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    /* padding: var(--space-sm); */
+    position: fixed;
+    top: 0;
+    background-color: var(--Bc-3);
+    height: calc(var(--space-sm) * 3) ;
+}
+
+#navbar ul {
+    display: flex;
+    list-style: none;
+    margin-right: 2rem;
+}
+
+#navbar a {
+    text-decoration: none;
+    padding: 0.8rem;
+    color: var(--color-1);
+    font-size: var(--text-lg);
+    transition: background 0.3s ease-in;
+}
+
+#navbar  a:hover {
+    background: var(--Bc-1d);
+    
+}
+
+/* Welcome section */
+#welcome-section {
+    margin-top: var(--space-xl);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+
+    background-color: var(--Bc-1);
+}
+
+#welcome-section h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--Bc-3);
+    transition: transform 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+#welcome-section h1:hover {
+    transform: scale(1.2);
+}
+
+#welcome-section p{
+    font-size: var(--text-2xl);
+    color: var(--color-1);
+}
+
+/* Projects section */
+#project-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-xl) var(--space-md); ;
+    background-color: var(--Bc-2);
+    
+}
+
+#project-section h2 {
+    text-align: center;
+    color: var(--color-2);
+}
+
+#project-section h2::after {
+    content: " ";
+    display: block;
+    margin: var(--space-xs) auto 0 auto;
+    height: 2px;
+    width: 60%;
+    background-color: var(--color-2);
+    
+}
+
+.project-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin: 0 5rem;
+}
+
+.project-tile {
+    background-color: var(--Bc-3d);
+    /* height: 550px; */
+    text-align: center;
+}
+
+
+.project-tile img {
+    width: 100%;
+    height: 90%;
+    /* object-fit: cover; */
+}
+
+.page-link {
+    display: block;
+    color: var(--color-1);
+    text-decoration: none;
+    font-size: var(--text-lg);
+    padding: var(--space-xs);
+}
+
+.page-link::before {
+    content: "< ";
+    opacity: 0;
+    transition: opacity 0.3s ease-in;
+    color: var(--Bc-1);
+}
+
+.page-link::after {
+    content: " />";
+    opacity: 0;
+    transition: opacity 0.5s ease-in;
+    color: var(--Bc-1);
+}
+
+.project-tile:hover {
+    cursor: pointer;
+}
+
+.project-tile:hover .page-link::before, 
+.project-tile:hover .page-link::after
+  {
+    opacity: 1;
+}
+
+.show-btn {
+    width: 6rem;
+    height: 2rem;
+    align-self: center;
+    border: none;
+    padding: var(--space-xs);
+    font-size: var(--text-sm);
+    border-radius: 10px;
+
+    color: var(--color-1);
+    background-color: rebeccapurple;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.show-btn:hover {
+    color: var(--Bc-2);
+}
+
+/* Contact section */
+#contact-section {
+    height: 60vh;
+    background: var(--Bc-3d);
+    color: var(--color-1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (min-width: 1440px) {
+    .project-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin: 0 5rem;
+    }
+
+    .project-tile {
+        height: 550px;
+    }
+    
+}
